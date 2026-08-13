@@ -28,7 +28,7 @@ The dashboard provides a clear overview of sales performance, product categories
 
 ### Electrical Sales Dashboard
 
-<img src="https://raw.githubusercontent.com/satyamsky801/project-4/main/assets/electrical-dashboard-1.png" width="100%">
+![Electrical Sales Dashboard](assets/Screenshot%202026-08-14%20033958.png)
 
 **Dashboard Overview:**  
 This dashboard provides an overall view of electrical sales performance.  
@@ -39,7 +39,7 @@ The visualizations help convert sales data into meaningful business insights.
 
 ### Sales Performance Analysis
 
-<img src="https://raw.githubusercontent.com/satyamsky801/project-4/main/assets/electrical-dashboard-2.png" width="100%">
+![Sales Performance Analysis](assets/Screenshot%202026-08-14%20034020.png)
 
 **Sales Analysis:**  
 This view provides a detailed analysis of electrical sales across different dimensions.  
@@ -47,17 +47,6 @@ It helps identify sales patterns, product performance, and variations in revenue
 Users can compare sales performance across categories and different time periods.  
 The visualizations make it easier to identify important trends in the sales dataset.  
 These insights can support better sales planning and business decision-making.
-
-### Detailed Electrical Sales Insights
-
-<img src="https://raw.githubusercontent.com/satyamsky801/project-4/main/assets/electrical-dashboard-3.png" width="100%">
-
-**Detailed Analysis:**  
-This view provides additional insights into product and sales performance.  
-It helps analyze customer activity, sales distribution, and other important business metrics.  
-Different visualizations allow users to compare performance from multiple perspectives.  
-The dashboard makes complex sales information easier to understand and analyze.  
-The analysis supports data-driven decisions for improving sales performance.
 
 ---
 
@@ -74,7 +63,7 @@ The analysis supports data-driven decisions for improving sales performance.
 ## How to Open
 
 1. Clone this repository to your local machine.
-2. Open Project 4 ELECTRICAL  SALES DATA.pbip using Power BI Desktop.
+2. Open Project 4 ELECTRICAL SALES DATA.pbip using Power BI Desktop.
 3. Refresh the data if required.
 4. Explore the interactive dashboard.
 
