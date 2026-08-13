@@ -1,0 +1,5 @@
+relationship de35ef94-484a-4f35-baec-fad58c1c9962
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Demand/Availability.Order_Date_DD_MM_YYYY
+	toColumn: LocalDateTable_fc1b3768-09d8-4180-b777-e239d0b17fee.Date
+

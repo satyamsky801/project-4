@@ -1,0 +1,57 @@
+table MeasureTable
+	lineageTag: 2db3de4a-2606-4477-9f56-a441a5834d2a
+
+	measure 'Total no. of days' = DISTINCTCOUNT('Demand/Availability'[Order_Date_DD_MM_YYYY].[Date])
+		formatString: 0
+		lineageTag: 06410732-0662-4f1a-9a7b-4ccde523c159
+
+	measure 'Total Demand' = ```
+			SUM('Demand/Availability'[Demand]) 
+			```
+		formatString: 0
+		lineageTag: 815927d8-d96c-453f-836a-a90c98bf922d
+
+	measure 'Total Avaibility' = SUM('Demand/Availability'[Availability])
+		formatString: 0
+		lineageTag: 9c322a56-346d-44c4-a21d-daf5595bfbf5
+
+	measure 'Average Demand per Day' = DIVIDE([Total Demand],[Total no. of days])
+		lineageTag: 21062768-ecc7-4322-8d0d-ed4aff8cfcce
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Availability per day' = DIVIDE([Total Avaibility],[Total no. of days])
+		lineageTag: f82e1d67-621d-4158-9234-e0ed6e99c1e8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'total Supply shortage' = [Total Demand]-[Total Avaibility]
+		formatString: 0
+		lineageTag: 072981ca-53eb-405a-8ee5-f7821b6f048e
+
+	measure 'Total loss' = SUMX(FILTER('Demand/Availability','Demand/Availability'[Profit/Loss]<0),'Demand/Availability'[Profit/Loss]*'Demand/Availability'[Unit_Price])*-1
+		formatString: 0
+		lineageTag: 0a5aae31-1be0-49d2-b965-2f322c4c4986
+
+	measure 'Average Loss per Day' = DIVIDE([Total loss],[Total no. of days])
+		lineageTag: f9b1c60e-0d33-496f-a0b0-dfc20dc94e4f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Profit' = SUMX(FILTER('Demand/Availability','Demand/Availability'[Profit/Loss]>0),'Demand/Availability'[Profit/Loss]*'Demand/Availability'[Unit_Price] )
+		lineageTag: b29a3e52-5f18-448b-8da8-7d1c68556cc8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition MeasureTable = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

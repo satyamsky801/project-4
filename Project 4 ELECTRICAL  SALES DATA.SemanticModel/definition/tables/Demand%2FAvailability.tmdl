@@ -1,0 +1,86 @@
+table Demand/Availability
+	lineageTag: 49a30115-2f32-4539-a9f4-662694c561a6
+
+	column Order_Date_DD_MM_YYYY
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 11ef441b-6636-4971-8cd4-562aad02bf30
+		summarizeBy: none
+		sourceColumn: Order_Date_DD_MM_YYYY
+
+		variation Variation
+			isDefault
+			relationship: de35ef94-484a-4f35-baec-fad58c1c9962
+			defaultHierarchy: LocalDateTable_fc1b3768-09d8-4180-b777-e239d0b17fee.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Availability
+		dataType: int64
+		formatString: 0
+		lineageTag: e093b26f-42c5-4fd7-93a2-e5279f7253c7
+		summarizeBy: sum
+		sourceColumn: Availability
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3489db7d-7c53-42d3-96c3-b6c7ab642eda
+		summarizeBy: count
+		sourceColumn: Product_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Demand
+		dataType: int64
+		formatString: 0
+		lineageTag: 47a2086e-f83b-49ab-b2ee-39055d8e3891
+		summarizeBy: sum
+		sourceColumn: Demand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Name
+		dataType: string
+		lineageTag: 28aae403-9190-4e44-aba5-0787243bc9bb
+		summarizeBy: none
+		sourceColumn: Product_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit_Price
+		dataType: double
+		lineageTag: 3e8a1cfe-0fa5-46a4-a954-53c6adf3214e
+		summarizeBy: sum
+		sourceColumn: Unit_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Profit/Loss = 'Demand/Availability'[Availability]-'Demand/Availability'[Demand]
+		formatString: 0
+		lineageTag: fbb734f7-7fd0-46c3-9782-8c58fd35bd58
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Demand/Availability = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "PROD", [Query="select * from new_table"]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Order_Date_DD_MM_YYYY", type date}, {"Availability", Int64.Type}, {"Product_ID", Int64.Type}, {"Demand", Int64.Type}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type",null,"unkonwn",Replacer.ReplaceValue,{"Product_Name"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value",{{"Order_Date_DD_MM_YYYY", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

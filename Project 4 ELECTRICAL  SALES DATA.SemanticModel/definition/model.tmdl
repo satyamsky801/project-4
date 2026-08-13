@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Demand/Availability","MeasureTable"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Demand/Availability
+ref table DateTableTemplate_85cc01e9-9c6d-4d3c-8c34-ae786a0b0029
+ref table LocalDateTable_fc1b3768-09d8-4180-b777-e239d0b17fee
+ref table MeasureTable
+
+ref cultureInfo en-US
+
